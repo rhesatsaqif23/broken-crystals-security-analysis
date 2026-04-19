@@ -1,0 +1,3086 @@
+<?xml version="1.0"?>
+<OWASPZAPReport programName="ZAP" version="2.17.0" generated="Sat, 18 Apr 2026 00:05:32" created="2026-04-17T17:05:32.332980Z">
+	
+		<site name="http://127.0.0.1:3000" host="127.0.0.1" port="3000" ssl="false">
+			<alerts>
+				
+					<alertitem>
+						<pluginid>40012</pluginid>
+						<alertRef>40012</alertRef>
+						<alert>Cross Site Scripting (Reflected)</alert>
+						<name>Cross Site Scripting (Reflected)</name>
+						<riskcode>3</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>High (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Cross-site Scripting (XSS) is an attack technique that involves echoing attacker-supplied code into a user&apos;s browser instance. A browser instance can be a standard web browser client, or a browser object embedded in a software product such as the browser within WinAmp, an RSS reader, or an email client. The code itself is usually written in HTML/JavaScript, but may also extend to VBScript, ActiveX, Java, Flash, or any other browser-supported technology.&lt;/p&gt;&lt;p&gt;When an attacker gets a user&apos;s browser to execute his/her code, the code will run within the security context (or zone) of the hosting web site. With this level of privilege, the code has the ability to read, modify and transmit any sensitive data accessible by the browser. A Cross-site Scripted user could have his/her account hijacked (cookie theft), their browser redirected to another location, or possibly shown fraudulent content delivered by the web site they are visiting. Cross-site Scripting attacks essentially compromise the trust relationship between a user and the web site. Applications utilizing browser object instances which load content from the file system may execute code under the local machine zone allowing for system compromise.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;There are three types of Cross-site Scripting attacks: non-persistent, persistent and DOM-based.&lt;/p&gt;&lt;p&gt;Non-persistent attacks and DOM-based attacks require a user to either visit a specially crafted link laced with malicious code, or visit a malicious web page containing a web form, which when posted to the vulnerable site, will mount the attack. Using a malicious form will oftentimes take place when the vulnerable resource only accepts HTTP POST requests. In such a case, the form can be submitted automatically, without the victim&apos;s knowledge (e.g. by using JavaScript). Upon clicking on the malicious link or submitting the malicious form, the XSS payload will get echoed back and will get interpreted by the user&apos;s browser and execute. Another technique to send almost arbitrary requests (GET and POST) is by using an embedded client, such as Adobe Flash.&lt;/p&gt;&lt;p&gt;Persistent attacks occur when the malicious code is submitted to a web site where it&apos;s stored for a period of time. Examples of an attacker&apos;s favorite targets often include message board posts, web mail messages, and web chat software. The unsuspecting user is not required to interact with any additional site/link (e.g. an attacker site or a malicious link sent via email), just simply view the web page containing the code.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/testimonials/count?query=%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E</uri>
+									<nodeName>http://127.0.0.1:3000/api/testimonials/count (query)</nodeName>
+									<method>GET</method>
+									<param>query</param>
+									<attack>&lt;scrIpt&gt;alert(1);&lt;/scRipt&gt;</attack>
+									<evidence>&lt;scrIpt&gt;alert(1);&lt;/scRipt&gt;</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Phase: Architecture and Design&lt;/p&gt;&lt;p&gt;Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.&lt;/p&gt;&lt;p&gt;Examples of libraries and frameworks that make it easier to generate properly encoded output include Microsoft&apos;s Anti-XSS library, the OWASP ESAPI Encoding module, and Apache Wicket.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Phases: Implementation; Architecture and Design&lt;/p&gt;&lt;p&gt;Understand the context in which your data will be used and the encoding that will be expected. This is especially important when transmitting data between different components, or when generating outputs that can contain multiple encodings at the same time, such as web pages or multi-part mail messages. Study all expected communication protocols and data representations to determine the required encoding strategies.&lt;/p&gt;&lt;p&gt;For any data that will be output to another web page, especially any data that was received from external inputs, use the appropriate encoding on all non-alphanumeric characters.&lt;/p&gt;&lt;p&gt;Consult the XSS Prevention Cheat Sheet for more details on the types of encoding and escaping that are needed.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Phase: Architecture and Design&lt;/p&gt;&lt;p&gt;For any security checks that are performed on the client side, ensure that these checks are duplicated on the server side, in order to avoid CWE-602. Attackers can bypass the client-side checks by modifying values after the checks have been performed, or by changing the client to remove the client-side checks entirely. Then, these modified values would be submitted to the server.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;If available, use structured mechanisms that automatically enforce the separation between data and code. These mechanisms may be able to provide the relevant quoting, encoding, and validation automatically, instead of relying on the developer to provide this capability at every point where output is generated.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Phase: Implementation&lt;/p&gt;&lt;p&gt;For every web page that is generated, use and specify a character encoding such as ISO-8859-1 or UTF-8. When an encoding is not specified, the web browser may choose a different encoding by guessing which encoding is actually being used by the web page. This can cause the web browser to treat certain sequences as special, opening up the client to subtle XSS attacks. See CWE-116 for more mitigations related to encoding/escaping.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;To help mitigate XSS attacks against the user&apos;s session cookie, set the session cookie to be HttpOnly. In browsers that support the HttpOnly feature (such as more recent versions of Internet Explorer and Firefox), this attribute can prevent the user&apos;s session cookie from being accessible to malicious client-side scripts that use document.cookie. This is not a complete solution, since HttpOnly is not supported by all browsers. More importantly, XMLHTTPRequest and other powerful browser technologies provide read access to HTTP headers, including the Set-Cookie header in which the HttpOnly flag is set.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Assume all input is malicious. Use an &quot;accept known good&quot; input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, &quot;boat&quot; may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as &quot;red&quot; or &quot;blue.&quot;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Ensure that you perform input validation at well-defined interfaces within the application. This will help protect the application even if a component is reused or moved elsewhere.&lt;/p&gt;&lt;p&gt;	&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://owasp.org/www-community/attacks/xss/&lt;/p&gt;&lt;p&gt;https://cwe.mitre.org/data/definitions/79.html&lt;/p&gt;</reference>
+						<cweid>79</cweid>
+						<wascid>8</wascid>
+						<sourceid>2064</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>6</pluginid>
+						<alertRef>6-2</alertRef>
+						<alert>Path Traversal</alert>
+						<name>Path Traversal</name>
+						<riskcode>3</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>High (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The Path Traversal attack technique allows an attacker access to files, directories, and commands that potentially reside outside the web document root directory. An attacker may manipulate a URL in such a way that the web site will execute or reveal the contents of arbitrary files anywhere on the web server. Any device that exposes an HTTP-based interface is potentially vulnerable to Path Traversal.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Most web sites restrict user access to a specific portion of the file-system, typically called the &quot;web document root&quot; or &quot;CGI root&quot; directory. These directories contain the files intended for user access and the executable necessary to drive web application functionality. To access files or execute commands anywhere on the file-system, Path Traversal attacks will utilize the ability of special-characters sequences.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;The most basic Path Traversal attack uses the &quot;../&quot; special-character sequence to alter the resource location requested in the URL. Although most popular web servers will prevent this technique from escaping the web document root, alternate encodings of the &quot;../&quot; sequence may help bypass the security filters. These method variations include valid and invalid Unicode-encoding (&quot;..%u2216&quot; or &quot;..%c0%af&quot;) of the forward slash character, backslash characters (&quot;..\&quot;) on Windows-based servers, URL encoded characters &quot;%2e%2e%2f&quot;), and double URL encoding (&quot;..%255c&quot;) of the backslash character.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Even if the web server properly restricts Path Traversal attempts in the URL path, a web application itself may still be vulnerable due to improper handling of user-supplied input. This is a common problem of web applications that use template mechanisms or load static text from files. In variations of the attack, the original URL parameter value is substituted with the file name of one of the web application&apos;s dynamic scripts. Consequently, the results can reveal source code because the file is interpreted as text instead of an executable script. These techniques often employ additional special characters such as the dot (&quot;.&quot;) to reveal the listing of the current working directory, or &quot;%00&quot; NULL characters in order to bypass rudimentary file extension checks.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/file?path=%2Fetc%2Fpasswd&amp;type=image%2Fjpg</uri>
+									<nodeName>http://127.0.0.1:3000/api/file (path,type)</nodeName>
+									<method>GET</method>
+									<param>path</param>
+									<attack>/etc/passwd</attack>
+									<evidence>root:x:0:0</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Assume all input is malicious. Use an &quot;accept known good&quot; input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, &quot;boat&quot; may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as &quot;red&quot; or &quot;blue.&quot;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;For filenames, use stringent allow lists that limit the character set to be used. If feasible, only allow a single &quot;.&quot; character in the filename to avoid weaknesses, and exclude directory separators such as &quot;/&quot;. Use an allow list of allowable file extensions.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Warning: if you attempt to cleanse your data, then do so that the end result is not in the form that can be dangerous. A sanitizing mechanism can remove characters such as &apos;.&apos; and &apos;;&apos; which may be required for some exploits. An attacker can try to fool the sanitizing mechanism into &quot;cleaning&quot; data into a dangerous form. Suppose the attacker injects a &apos;.&apos; inside a filename (e.g. &quot;sensi.tiveFile&quot;) and the sanitizing mechanism removes the character resulting in the valid filename, &quot;sensitiveFile&quot;. If the input data are now assumed to be safe, then the file may be compromised. &lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Inputs should be decoded and canonicalized to the application&apos;s current internal representation before being validated. Make sure that your application does not decode the same input twice. Such errors could be used to bypass allow list schemes by introducing dangerous inputs after they have been checked.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Use a built-in path canonicalization function (such as realpath() in C) that produces the canonical version of the pathname, which effectively removes &quot;..&quot; sequences and symbolic links.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Run your code using the lowest privileges that are required to accomplish the necessary tasks. If possible, create isolated accounts with limited privileges that are only used for a single task. That way, a successful attack will not immediately give the attacker access to the rest of the software or its environment. For example, database applications rarely need to run as the database administrator, especially in day-to-day operations.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;When the set of acceptable objects, such as filenames or URLs, is limited or known, create a mapping from a set of fixed input values (such as numeric IDs) to the actual filenames or URLs, and reject all other inputs.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Run your code in a &quot;jail&quot; or similar sandbox environment that enforces strict boundaries between the process and the operating system. This may effectively restrict which files can be accessed in a particular directory or which commands can be executed by your software.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;OS-level examples include the Unix chroot jail, AppArmor, and SELinux. In general, managed code may provide some protection. For example, java.io.FilePermission in the Java SecurityManager allows you to specify restrictions on file operations.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;This may not be a feasible solution, and it only limits the impact to the operating system; the rest of your application may still be subject to compromise.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://owasp.org/www-community/attacks/Path_Traversal&lt;/p&gt;&lt;p&gt;https://cwe.mitre.org/data/definitions/22.html&lt;/p&gt;</reference>
+						<cweid>22</cweid>
+						<wascid>33</wascid>
+						<sourceid>953</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>7</pluginid>
+						<alertRef>7</alertRef>
+						<alert>Remote File Inclusion</alert>
+						<name>Remote File Inclusion</name>
+						<riskcode>3</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>High (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Remote File Include (RFI) is an attack technique used to exploit &quot;dynamic file include&quot; mechanisms in web applications. When web applications take user input (URL, parameter value, etc.) and pass them into file include commands, the web application might be tricked into including remote files with malicious code.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Almost all web application frameworks support file inclusion. File inclusion is mainly used for packaging common code into separate files that are later referenced by main application modules. When a web application references an include file, the code in this file may be executed implicitly or explicitly by calling specific procedures. If the choice of module to load is based on elements from the HTTP request, the web application might be vulnerable to RFI.&lt;/p&gt;&lt;p&gt;An attacker can use RFI for:&lt;/p&gt;&lt;p&gt;    * Running malicious code on the server: any code in the included malicious files will be run by the server. If the file include is not executed using some wrapper, code in include files is executed in the context of the server user. This could lead to a complete system compromise.&lt;/p&gt;&lt;p&gt;    * Running malicious code on clients: the attacker&apos;s malicious code can manipulate the content of the response sent to the client. The attacker can embed malicious code in the response that will be run by the client (for example, JavaScript to steal the client session cookies).&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;PHP is particularly vulnerable to RFI attacks due to the extensive use of &quot;file includes&quot; in PHP programming and due to default server configurations that increase susceptibility to an RFI attack.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/file?path=http%3A%2F%2Fwww.google.com%2F&amp;type=image%2Fjpg</uri>
+									<nodeName>http://127.0.0.1:3000/api/file (path,type)</nodeName>
+									<method>GET</method>
+									<param>path</param>
+									<attack>http://www.google.com/</attack>
+									<evidence>&lt;title&gt;Google&lt;/title&gt;</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Phase: Architecture and Design&lt;/p&gt;&lt;p&gt;When the set of acceptable objects, such as filenames or URLs, is limited or known, create a mapping from a set of fixed input values (such as numeric IDs) to the actual filenames or URLs, and reject all other inputs.&lt;/p&gt;&lt;p&gt;For example, ID 1 could map to &quot;inbox.txt&quot; and ID 2 could map to &quot;profile.txt&quot;. Features such as the ESAPI AccessReferenceMap provide this capability.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Phases: Architecture and Design; Operation&lt;/p&gt;&lt;p&gt;Run your code in a &quot;jail&quot; or similar sandbox environment that enforces strict boundaries between the process and the operating system. This may effectively restrict which files can be accessed in a particular directory or which commands can be executed by your software.&lt;/p&gt;&lt;p&gt;OS-level examples include the Unix chroot jail, AppArmor, and SELinux. In general, managed code may provide some protection. For example, java.io.FilePermission in the Java SecurityManager allows you to specify restrictions on file operations.&lt;/p&gt;&lt;p&gt;This may not be a feasible solution, and it only limits the impact to the operating system; the rest of your application may still be subject to compromise.&lt;/p&gt;&lt;p&gt;Be careful to avoid CWE-243 and other weaknesses related to jails.&lt;/p&gt;&lt;p&gt;For PHP, the interpreter offers restrictions such as open basedir or safe mode which can make it more difficult for an attacker to escape out of the application. Also consider Suhosin, a hardened PHP extension, which includes various options that disable some of the more dangerous PHP features.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Phase: Implementation&lt;/p&gt;&lt;p&gt;Assume all input is malicious. Use an &quot;accept known good&quot; input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.&lt;/p&gt;&lt;p&gt;When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, &quot;boat&quot; may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as &quot;red&quot; or &quot;blue.&quot;&lt;/p&gt;&lt;p&gt;For filenames, use stringent allow lists that limit the character set to be used. If feasible, only allow a single &quot;.&quot; character in the filename to avoid weaknesses such as CWE-23, and exclude directory separators such as &quot;/&quot; to avoid CWE-36. Use an allow list of allowable file extensions, which will help to avoid CWE-434.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Phases: Architecture and Design; Operation&lt;/p&gt;&lt;p&gt;Store library, include, and utility files outside of the web document root, if possible. Otherwise, store them in a separate directory and use the web server&apos;s access control capabilities to prevent attackers from directly requesting them. One common practice is to define a fixed constant in each calling program, then check for the existence of the constant in the library/include file; if the constant does not exist, then the file was directly requested, and it can exit immediately.&lt;/p&gt;&lt;p&gt;This significantly reduces the chance of an attacker being able to bypass any protection mechanisms that are in the base program but not in the include files. It will also reduce your attack surface.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Phases: Architecture and Design; Implementation&lt;/p&gt;&lt;p&gt;Understand all the potential areas where untrusted inputs can enter your software: parameters or arguments, cookies, anything read from the network, environment variables, reverse DNS lookups, query results, request headers, URL components, e-mail, files, databases, and any external systems that provide data to the application. Remember that such inputs may be obtained indirectly through API calls.&lt;/p&gt;&lt;p&gt;Many file inclusion problems occur because the programmer assumed that certain inputs could not be modified, especially for cookies and URL components.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.2-Testing_for_Remote_File_Inclusion&lt;/p&gt;&lt;p&gt;https://cwe.mitre.org/data/definitions/98.html&lt;/p&gt;</reference>
+						<cweid>98</cweid>
+						<wascid>5</wascid>
+						<sourceid>1275</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>90020</pluginid>
+						<alertRef>90020</alertRef>
+						<alert>Remote OS Command Injection</alert>
+						<name>Remote OS Command Injection</name>
+						<riskcode>3</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>High (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Attack technique used for unauthorized execution of operating system commands. This attack is possible when an application accepts untrusted input to build operating system commands in an insecure manner involving improper data sanitization, and/or improper calling of external programs.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/spawn?command=cat+%2Fetc%2Fpasswd</uri>
+									<nodeName>http://127.0.0.1:3000/api/spawn (command)</nodeName>
+									<method>GET</method>
+									<param>command</param>
+									<attack>cat /etc/passwd</attack>
+									<evidence>root:x:0:0</evidence>
+									<otherinfo>The scan rule was able to retrieve the content of a file or command by sending [cat /etc/passwd] to the operating system running this application.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;If at all possible, use library calls rather than external processes to recreate the desired functionality.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Run your code in a &quot;jail&quot; or similar sandbox environment that enforces strict boundaries between the process and the operating system. This may effectively restrict which files can be accessed in a particular directory or which commands can be executed by your software.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;OS-level examples include the Unix chroot jail, AppArmor, and SELinux. In general, managed code may provide some protection. For example, java.io.FilePermission in the Java SecurityManager allows you to specify restrictions on file operations.&lt;/p&gt;&lt;p&gt;This may not be a feasible solution, and it only limits the impact to the operating system; the rest of your application may still be subject to compromise.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;For any data that will be used to generate a command to be executed, keep as much of that data out of external control as possible. For example, in web applications, this may require storing the command locally in the session&apos;s state instead of sending it out to the client in a hidden form field.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;For example, consider using the ESAPI Encoding control or a similar tool, library, or framework. These will help the programmer encode outputs in a manner less prone to error.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;If you need to use dynamically-generated query strings or commands in spite of the risk, properly quote arguments and escape any special characters within those arguments. The most conservative approach is to escape or filter all characters that do not pass an extremely strict allow list (such as everything that is not alphanumeric or white space). If some special characters are still needed, such as white space, wrap each argument in quotes after the escaping/filtering step. Be careful of argument injection.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;If the program to be executed allows arguments to be specified within an input file or from standard input, then consider using that mode to pass arguments instead of the command line.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;If available, use structured mechanisms that automatically enforce the separation between data and code. These mechanisms may be able to provide the relevant quoting, encoding, and validation automatically, instead of relying on the developer to provide this capability at every point where output is generated.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Some languages offer multiple functions that can be used to invoke commands. Where possible, identify any function that invokes a command shell using a single string, and replace it with a function that requires individual arguments. These functions typically perform appropriate quoting and filtering of arguments. For example, in C, the system() function accepts a string that contains the entire command to be executed, whereas execl(), execve(), and others require an array of strings, one for each argument. In Windows, CreateProcess() only accepts one command at a time. In Perl, if system() is provided with an array of arguments, then it will quote each of the arguments.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Assume all input is malicious. Use an &quot;accept known good&quot; input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, &quot;boat&quot; may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as &quot;red&quot; or &quot;blue.&quot;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;When constructing OS command strings, use stringent allow lists that limit the character set based on the expected value of the parameter in the request. This will indirectly limit the scope of an attack, but this technique is less important than proper output encoding and escaping.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Note that proper output encoding, escaping, and quoting is the most effective solution for preventing OS command injection, although input validation may provide some defense-in-depth. This is because it effectively limits what will appear in output. Input validation will not always prevent OS command injection, especially if you are required to support free-form text fields that could contain arbitrary characters. For example, when invoking a mail program, you might need to allow the subject field to contain otherwise-dangerous inputs like &quot;;&quot; and &quot;&gt;&quot; characters, which would need to be escaped or otherwise handled. In this case, stripping the character might reduce the risk of OS command injection, but it would produce incorrect behavior because the subject field would not be recorded as the user intended. This might seem to be a minor inconvenience, but it could be more important when the program relies on well-structured subject lines in order to pass messages to other components.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Even if you make a mistake in your validation (such as forgetting one out of 100 input fields), appropriate encoding is still likely to protect you from injection-based attacks. As long as it is not done in isolation, input validation is still a useful technique, since it may significantly reduce your attack surface, allow you to detect some attacks, and provide other security benefits that proper encoding does not address.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The scan rule was able to retrieve the content of a file or command by sending [cat /etc/passwd] to the operating system running this application.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://cwe.mitre.org/data/definitions/78.html&lt;/p&gt;&lt;p&gt;https://owasp.org/www-community/attacks/Command_Injection&lt;/p&gt;</reference>
+						<cweid>78</cweid>
+						<wascid>31</wascid>
+						<sourceid>4040</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>40018</pluginid>
+						<alertRef>40018</alertRef>
+						<alert>SQL Injection</alert>
+						<name>SQL Injection</name>
+						<riskcode>3</riskcode>
+						<confidence>1</confidence>
+						<riskdesc>High (Low)</riskdesc>
+						<confidencedesc>Low</confidencedesc>
+						<desc>&lt;p&gt;SQL injection may be possible.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/partners/searchPartners?keyword=%27</uri>
+									<nodeName>http://127.0.0.1:3000/api/partners/searchPartners (keyword)</nodeName>
+									<method>GET</method>
+									<param>keyword</param>
+									<attack>&apos;</attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Do not trust client side input, even if there is client side validation in place.&lt;/p&gt;&lt;p&gt;In general, type check all data on the server side.&lt;/p&gt;&lt;p&gt;If the application uses JDBC, use PreparedStatement or CallableStatement, with parameters passed by &apos;?&apos;&lt;/p&gt;&lt;p&gt;If the application uses ASP, use ADO Command Objects with strong type checking and parameterized queries.&lt;/p&gt;&lt;p&gt;If database Stored Procedures can be used, use them.&lt;/p&gt;&lt;p&gt;Do *not* concatenate strings into queries in the stored procedure, or use &apos;exec&apos;, &apos;exec immediate&apos;, or equivalent functionality!&lt;/p&gt;&lt;p&gt;Do not create dynamic SQL queries using simple string concatenation.&lt;/p&gt;&lt;p&gt;Escape all data received from the client.&lt;/p&gt;&lt;p&gt;Apply an &apos;allow list&apos; of allowed characters, or a &apos;deny list&apos; of disallowed characters in user input.&lt;/p&gt;&lt;p&gt;Apply the principle of least privilege by using the least privileged database user possible.&lt;/p&gt;&lt;p&gt;In particular, avoid using the &apos;sa&apos; or &apos;db-owner&apos; database users. This does not eliminate SQL injection, but minimizes its impact.&lt;/p&gt;&lt;p&gt;Grant the minimum database access that is necessary for the application.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html&lt;/p&gt;</reference>
+						<cweid>89</cweid>
+						<wascid>19</wascid>
+						<sourceid>2303</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>40018</pluginid>
+						<alertRef>40018</alertRef>
+						<alert>SQL Injection - PostgreSQL</alert>
+						<name>SQL Injection - PostgreSQL</name>
+						<riskcode>3</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>High (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;SQL injection may be possible.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/testimonials/count?query=%27</uri>
+									<nodeName>http://127.0.0.1:3000/api/testimonials/count (query)</nodeName>
+									<method>GET</method>
+									<param>query</param>
+									<attack>&apos;</attack>
+									<evidence>unterminated quoted string at or near</evidence>
+									<otherinfo>RDBMS [PostgreSQL] likely, given error message regular expression [\Qunterminated quoted string at or near\E] matched by the HTML results.
+The vulnerability was detected by manipulating the parameter to cause a database error message to be returned and recognised.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Do not trust client side input, even if there is client side validation in place.&lt;/p&gt;&lt;p&gt;In general, type check all data on the server side.&lt;/p&gt;&lt;p&gt;If the application uses JDBC, use PreparedStatement or CallableStatement, with parameters passed by &apos;?&apos;&lt;/p&gt;&lt;p&gt;If the application uses ASP, use ADO Command Objects with strong type checking and parameterized queries.&lt;/p&gt;&lt;p&gt;If database Stored Procedures can be used, use them.&lt;/p&gt;&lt;p&gt;Do *not* concatenate strings into queries in the stored procedure, or use &apos;exec&apos;, &apos;exec immediate&apos;, or equivalent functionality!&lt;/p&gt;&lt;p&gt;Do not create dynamic SQL queries using simple string concatenation.&lt;/p&gt;&lt;p&gt;Escape all data received from the client.&lt;/p&gt;&lt;p&gt;Apply an &apos;allow list&apos; of allowed characters, or a &apos;deny list&apos; of disallowed characters in user input.&lt;/p&gt;&lt;p&gt;Apply the principle of least privilege by using the least privileged database user possible.&lt;/p&gt;&lt;p&gt;In particular, avoid using the &apos;sa&apos; or &apos;db-owner&apos; database users. This does not eliminate SQL injection, but minimizes its impact.&lt;/p&gt;&lt;p&gt;Grant the minimum database access that is necessary for the application.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;RDBMS [PostgreSQL] likely, given error message regular expression [\Qunterminated quoted string at or near\E] matched by the HTML results.&lt;/p&gt;&lt;p&gt;The vulnerability was detected by manipulating the parameter to cause a database error message to be returned and recognised.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html&lt;/p&gt;</reference>
+						<cweid>89</cweid>
+						<wascid>19</wascid>
+						<sourceid>2309</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>90036</pluginid>
+						<alertRef>90036</alertRef>
+						<alert>Server Side Template Injection (Blind)</alert>
+						<name>Server Side Template Injection (Blind)</name>
+						<riskcode>3</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>High (High)</riskdesc>
+						<confidencedesc>High</confidencedesc>
+						<desc>&lt;p&gt;When the user input is inserted in the template instead of being used as argument in rendering is evaluated by the template engine. Depending on the template engine it can lead to remote code execution.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/partners/partnerLogin?username=walter100&amp;password=Heisenberg123</uri>
+									<nodeName>http://127.0.0.1:3000/api/partners/partnerLogin (password,username)</nodeName>
+									<method>GET</method>
+									<param>username</param>
+									<attack>#set($engine=&quot;&quot;)
+#set($proc=$engine.getClass().forName(&quot;java.lang.Runtime&quot;).getRuntime().exec(&quot;sleep 15&quot;))
+#set($null=$proc.waitFor())
+${null}</attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/partners/partnerLogin?username=walter100&amp;password=Heisenberg123</uri>
+									<nodeName>http://127.0.0.1:3000/api/partners/partnerLogin (password,username)</nodeName>
+									<method>GET</method>
+									<param>username</param>
+									<attack>&lt;%= global.process.mainModule.require(&apos;child_process&apos;).execSync(&apos;sleep 15&apos;).toString()%&gt;</attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/partners/searchPartners?keyword=</uri>
+									<nodeName>http://127.0.0.1:3000/api/partners/searchPartners (keyword)</nodeName>
+									<method>GET</method>
+									<param>keyword</param>
+									<attack>#set($engine=&quot;&quot;)
+#set($proc=$engine.getClass().forName(&quot;java.lang.Runtime&quot;).getRuntime().exec(&quot;sleep 15&quot;))
+#set($null=$proc.waitFor())
+${null}</attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/partners/searchPartners?keyword=</uri>
+									<nodeName>http://127.0.0.1:3000/api/partners/searchPartners (keyword)</nodeName>
+									<method>GET</method>
+									<param>keyword</param>
+									<attack>{{= global.process.mainModule.require(&apos;child_process&apos;).execSync(&apos;sleep 15&apos;).toString() }}</attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/spawn?command=pwd</uri>
+									<nodeName>http://127.0.0.1:3000/api/spawn (command)</nodeName>
+									<method>GET</method>
+									<param>command</param>
+									<attack>#set($engine=&quot;&quot;)
+#set($proc=$engine.getClass().forName(&quot;java.lang.Runtime&quot;).getRuntime().exec(&quot;sleep 15&quot;))
+#set($null=$proc.waitFor())
+${null}</attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/spawn?command=pwd</uri>
+									<nodeName>http://127.0.0.1:3000/api/spawn (command)</nodeName>
+									<method>GET</method>
+									<param>command</param>
+									<attack>{{= global.process.mainModule.require(&apos;child_process&apos;).execSync(&apos;sleep 15&apos;).toString() }}</attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/users/ldap?query=(%26(objectClass%3Dperson)(objectClass%3Duser)(email%3Duser))</uri>
+									<nodeName>http://127.0.0.1:3000/api/users/ldap (query)</nodeName>
+									<method>GET</method>
+									<param>query</param>
+									<attack>&lt;#assign ex=&quot;freemarker.template.utility.Execute&quot;?new()&gt; ${ ex(&quot;sleep 15&quot;) }</attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>7</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Instead of inserting the user input in the template, use it as rendering argument.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://portswigger.net/research/server-side-template-injection&lt;/p&gt;</reference>
+						<cweid>1336</cweid>
+						<wascid>20</wascid>
+						<sourceid>12195</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10033</pluginid>
+						<alertRef>10033</alertRef>
+						<alert>Directory Browsing</alert>
+						<name>Directory Browsing</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medium (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;It is possible to view a listing of the directory contents. Directory listings may reveal hidden scripts, include files, backup source files, etc., which can be accessed to reveal sensitive information.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;title&gt;Index of /vendor/&lt;/title&gt;</evidence>
+									<otherinfo>Web server identified: Apache 2</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/counter-up</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/counter-up</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;title&gt;Index of /vendor/counter-up/&lt;/title&gt;</evidence>
+									<otherinfo>Web server identified: Apache 2</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;title&gt;Index of /vendor/slick/&lt;/title&gt;</evidence>
+									<otherinfo>Web server identified: Apache 2</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick/fonts</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick/fonts</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;title&gt;Index of /vendor/slick/fonts/&lt;/title&gt;</evidence>
+									<otherinfo>Web server identified: Apache 2</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/wow</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/wow</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;title&gt;Index of /vendor/wow/&lt;/title&gt;</evidence>
+									<otherinfo>Web server identified: Apache 2</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Configure the web server to disable directory browsing.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;Web server identified: Apache 2&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://cwe.mitre.org/data/definitions/548.html&lt;/p&gt;</reference>
+						<cweid>548</cweid>
+						<wascid>16</wascid>
+						<sourceid>698</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>30002</pluginid>
+						<alertRef>30002</alertRef>
+						<alert>Format String Error</alert>
+						<name>Format String Error</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medium (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;A Format String error occurs when the submitted data of an input string is evaluated as a command by the application.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/file?path=config%2Fproducts%2Fcrystals%2Famethyst.jpg&amp;type=ZAP%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%0A</uri>
+									<nodeName>http://127.0.0.1:3000/api/file (path,type)</nodeName>
+									<method>GET</method>
+									<param>type</param>
+									<attack>ZAP%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s
+</attack>
+									<evidence></evidence>
+									<otherinfo>Potential Format String Error. The script closed the connection on a /%s.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Rewrite the background program using proper deletion of bad character strings. This will require a recompile of the background executable.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;Potential Format String Error. The script closed the connection on a /%s.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://owasp.org/www-community/attacks/Format_string_attack&lt;/p&gt;</reference>
+						<cweid>134</cweid>
+						<wascid>6</wascid>
+						<sourceid>5586</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10003</pluginid>
+						<alertRef>10003</alertRef>
+						<alert>Vulnerable JS Library</alert>
+						<name>Vulnerable JS Library</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medium (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The identified library appears to be vulnerable.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/jquery/jquery.min.js</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/jquery/jquery.min.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>/*! jQuery v3.4.1</evidence>
+									<otherinfo>The identified library jquery, version 3.4.1 is vulnerable.
+CVE-2020-11023
+CVE-2020-11022
+https://blog.jquery.com/2020/04/10/jquery-3-5-0-released/
+</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/bootstrap-4.1/bootstrap.min.js</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/bootstrap-4.1/bootstrap.min.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>* Bootstrap v4.1.0</evidence>
+									<otherinfo>The identified library bootstrap, version 4.1.0 is vulnerable.
+CVE-2018-14041
+CVE-2019-8331
+CVE-2018-14040
+CVE-2018-14042
+https://github.com/twbs/bootstrap/issues/28236
+https://github.com/advisories/GHSA-pj7m-g53m-7638
+https://github.com/twbs/bootstrap/issues/20184
+https://github.com/advisories/GHSA-9v3m-8fp8-mj99
+</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Upgrade to the latest version of the affected library.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The identified library jquery, version 3.4.1 is vulnerable.&lt;/p&gt;&lt;p&gt;CVE-2020-11023&lt;/p&gt;&lt;p&gt;CVE-2020-11022&lt;/p&gt;&lt;p&gt;https://blog.jquery.com/2020/04/10/jquery-3-5-0-released/&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/&lt;/p&gt;</reference>
+						<cweid>1395</cweid>
+						<wascid>-1</wascid>
+						<sourceid>15308</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>90022</pluginid>
+						<alertRef>90022</alertRef>
+						<alert>Application Error Disclosure</alert>
+						<name>Application Error Disclosure</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc</uri>
+									<nodeName>http://127.0.0.1:3000/grpc</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/os.OsService</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/os.OsService</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/os.OsService/RunCommand</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/os.OsService/RunCommand</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/products.ProductsService</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/products.ProductsService</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/products.ProductsService/ViewProduct</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/products.ProductsService/ViewProduct</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/testimonials.TestimonialsService</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/testimonials.TestimonialsService</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/testimonials.TestimonialsService/TestimonialsCount</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/testimonials.TestimonialsService/TestimonialsCount</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>7</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference></reference>
+						<cweid>550</cweid>
+						<wascid>13</wascid>
+						<sourceid>661</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10019</pluginid>
+						<alertRef>10019-1</alertRef>
+						<alert>Content-Type Header Missing</alert>
+						<name>Content-Type Header Missing</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The Content-Type header was either missing or empty.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api</uri>
+									<nodeName>http://127.0.0.1:3000/api</nodeName>
+									<method>GET</method>
+									<param>content-type</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/auth</uri>
+									<nodeName>http://127.0.0.1:3000/api/auth</nodeName>
+									<method>GET</method>
+									<param>content-type</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/auth/login</uri>
+									<nodeName>http://127.0.0.1:3000/api/auth/login</nodeName>
+									<method>GET</method>
+									<param>content-type</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/metadata</uri>
+									<nodeName>http://127.0.0.1:3000/api/metadata</nodeName>
+									<method>GET</method>
+									<param>content-type</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/partners</uri>
+									<nodeName>http://127.0.0.1:3000/api/partners</nodeName>
+									<method>GET</method>
+									<param>content-type</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Ensure each page is setting the specific and appropriate content-type value for the content being delivered.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)&lt;/p&gt;</reference>
+						<cweid>345</cweid>
+						<wascid>12</wascid>
+						<sourceid>535</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10027</pluginid>
+						<alertRef>10027</alertRef>
+						<alert>Information Disclosure - Suspicious Comments</alert>
+						<name>Information Disclosure - Suspicious Comments</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The response appears to contain suspicious comments which may help an attacker.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/</uri>
+									<nodeName>http://127.0.0.1:3000/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets</uri>
+									<nodeName>http://127.0.0.1:3000/assets</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/css</uri>
+									<nodeName>http://127.0.0.1:3000/assets/css</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/img</uri>
+									<nodeName>http://127.0.0.1:3000/assets/img</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/img/partners</uri>
+									<nodeName>http://127.0.0.1:3000/assets/img/partners</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/img/testimonials</uri>
+									<nodeName>http://127.0.0.1:3000/assets/img/testimonials</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/index-BgqCpeGa.js</uri>
+									<nodeName>http://127.0.0.1:3000/assets/index-BgqCpeGa.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>* The buffer module from node.js, for the br</evidence>
+									<otherinfo>The following pattern was used: \bFROM\b and was detected in likely comment: &quot;/*!
+ * The buffer module from node.js, for the browser.
+ *
+ * @author   Feross Aboukhadijeh &lt;https://feross.org&gt;
+ * @license  MI&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/aos</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/aos</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/bootstrap</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/bootstrap</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/bootstrap/css</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/bootstrap/css</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/bootstrap/js</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/bootstrap/js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/boxicons</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/boxicons</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/boxicons/css</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/boxicons/css</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/boxicons/fonts</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/boxicons/fonts</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/counterup</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/counterup</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/icofont</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/icofont</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/icofont/fonts</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/icofont/fonts</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/jquery</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/jquery</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/jquery.easing</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/jquery.easing</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/assets/vendor/venobox</uri>
+									<nodeName>http://127.0.0.1:3000/assets/vendor/venobox</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/css</uri>
+									<nodeName>http://127.0.0.1:3000/css</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/favicons</uri>
+									<nodeName>http://127.0.0.1:3000/favicons</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/sitemap.xml</uri>
+									<nodeName>http://127.0.0.1:3000/sitemap.xml</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>stalled on a
+      user&apos;s mobile device or </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--
+      manifest.json provides metadata used when your web app is installed on a
+      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick/slick.js</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick/slick.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>// Extracted from jQuery v1.11 source</evidence>
+									<otherinfo>The following pattern was used: \bFROM\b and was detected in likely comment: &quot;// Extracted from jQuery v1.11 source&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>25</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--&lt;/p&gt;&lt;p&gt;      manifest.json provides metadata used when your web app is installed on a&lt;/p&gt;&lt;p&gt;      user&apos;s mobile device or desktop. See&quot;, see evidence field for the suspicious comment/snippet.&lt;/p&gt;</otherinfo>
+						<reference></reference>
+						<cweid>615</cweid>
+						<wascid>13</wascid>
+						<sourceid>15251</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10112</pluginid>
+						<alertRef>10112</alertRef>
+						<alert>Session Management Response Identified</alert>
+						<name>Session Management Response Identified</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The given response has been identified as containing a session management token. The &apos;Other Info&apos; field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to &quot;Auto-Detect&quot; then this rule will change the session management to use the tokens identified.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/</uri>
+									<nodeName>http://127.0.0.1:3000/</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/config</uri>
+									<nodeName>http://127.0.0.1:3000/api/config</nodeName>
+									<method>GET</method>
+									<param>bc-calls-counter</param>
+									<attack></attack>
+									<evidence>bc-calls-counter</evidence>
+									<otherinfo>cookie:bc-calls-counter
+cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/products</uri>
+									<nodeName>http://127.0.0.1:3000/api/products</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/products?date_from=17-04-2025&amp;date_to=18-04-2026</uri>
+									<nodeName>http://127.0.0.1:3000/api/products (date_from,date_to)</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/users/one/user/photo</uri>
+									<nodeName>http://127.0.0.1:3000/api/users/one/user/photo</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc</uri>
+									<nodeName>http://127.0.0.1:3000/grpc</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/os.OsService</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/os.OsService</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/os.OsService/RunCommand</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/os.OsService/RunCommand</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/products.ProductsService</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/products.ProductsService</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/products.ProductsService/ViewProduct</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/products.ProductsService/ViewProduct</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/testimonials.TestimonialsService</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/testimonials.TestimonialsService</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/grpc/testimonials.TestimonialsService/TestimonialsCount</uri>
+									<nodeName>http://127.0.0.1:3000/grpc/testimonials.TestimonialsService/TestimonialsCount</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/manifest.json</uri>
+									<nodeName>http://127.0.0.1:3000/manifest.json</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/robots.txt</uri>
+									<nodeName>http://127.0.0.1:3000/robots.txt</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor</uri>
+									<nodeName>http://127.0.0.1:3000/vendor</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/bootstrap-4.1</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/bootstrap-4.1</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/bootstrap-4.1/</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/bootstrap-4.1/</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/counter-up</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/counter-up</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/counter-up/</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/counter-up/</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick/</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick/</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick/config.rb</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick/config.rb</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick/fonts</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick/fonts</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick/fonts/</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick/fonts/</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick/slick-theme.less</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick/slick-theme.less</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick/slick.less</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick/slick.less</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/wow</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/wow</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/wow/</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/wow/</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/config</uri>
+									<nodeName>http://127.0.0.1:3000/api/config</nodeName>
+									<method>GET</method>
+									<param>bc-calls-counter</param>
+									<attack></attack>
+									<evidence>bc-calls-counter</evidence>
+									<otherinfo>cookie:bc-calls-counter</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/file?path=config/products/crystals/opal.jpg&amp;type=image/jpg</uri>
+									<nodeName>http://127.0.0.1:3000/api/file (path,type)</nodeName>
+									<method>GET</method>
+									<param>bc-calls-counter</param>
+									<attack></attack>
+									<evidence>bc-calls-counter</evidence>
+									<otherinfo>cookie:bc-calls-counter</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/api/spawn?command=pwd</uri>
+									<nodeName>http://127.0.0.1:3000/api/spawn (command)</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/favicons/favicon-16x16.png</uri>
+									<nodeName>http://127.0.0.1:3000/favicons/favicon-16x16.png</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/counter-up/jquery.waypoints.min.js</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/counter-up/jquery.waypoints.min.js</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://127.0.0.1:3000/vendor/slick/fonts/slick.eot</uri>
+									<nodeName>http://127.0.0.1:3000/vendor/slick/fonts/slick.eot</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>35</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;This is an informational alert rather than a vulnerability and so there is nothing to fix.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;cookie:connect.sid&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/&lt;/p&gt;</reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>15251</sourceid>
+					</alertitem>
+				
+			</alerts>
+		</site>
+	
+	
+		<insights>
+			
+				<insight>
+					<level>Low</level>
+					<reason>Warning</reason>
+					<site></site>
+					<key>insight.log.error</key>
+					<description>ZAP errors logged - see the zap.log file for details</description>
+					<statistic>9</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Low</level>
+					<reason>Warning</reason>
+					<site></site>
+					<key>insight.log.warn</key>
+					<description>ZAP warnings logged - see the zap.log file for details</description>
+					<statistic>1053</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Low</level>
+					<reason>Exceeded High</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>67</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.code.3xx</key>
+					<description>Percentage of responses with status code 3xx</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Exceeded Low</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.code.4xx</key>
+					<description>Percentage of responses with status code 4xx</description>
+					<statistic>18</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Exceeded Low</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.code.5xx</key>
+					<description>Percentage of responses with status code 5xx</description>
+					<statistic>13</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.application/grpc-web+proto</key>
+					<description>Percentage of endpoints with content type application/grpc-web+proto</description>
+					<statistic>2</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.application/javascript</key>
+					<description>Percentage of endpoints with content type application/javascript</description>
+					<statistic>10</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.application/json</key>
+					<description>Percentage of endpoints with content type application/json</description>
+					<statistic>8</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.font/woff2</key>
+					<description>Percentage of endpoints with content type font/woff2</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.image/jpeg</key>
+					<description>Percentage of endpoints with content type image/jpeg</description>
+					<statistic>4</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.image/jpg</key>
+					<description>Percentage of endpoints with content type image/jpg</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.image/png</key>
+					<description>Percentage of endpoints with content type image/png</description>
+					<statistic>6</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.image/svg+xml</key>
+					<description>Percentage of endpoints with content type image/svg+xml</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.text/css</key>
+					<description>Percentage of endpoints with content type text/css</description>
+					<statistic>8</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.text/html</key>
+					<description>Percentage of endpoints with content type text/html</description>
+					<statistic>28</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.text/less</key>
+					<description>Percentage of endpoints with content type text/less</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.text/plain</key>
+					<description>Percentage of endpoints with content type text/plain</description>
+					<statistic>7</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.text/x-scss</key>
+					<description>Percentage of endpoints with content type text/x-scss</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.ctype.text/xml</key>
+					<description>Percentage of endpoints with content type text/xml</description>
+					<statistic>3</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>92</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>7</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://127.0.0.1:3000</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>139</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://clients2.google.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://clients2.google.com</site>
+					<key>insight.endpoint.ctype.application/json</key>
+					<description>Percentage of endpoints with content type application/json</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://clients2.google.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://clients2.google.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://clients2.google.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://accounts.google.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://accounts.google.com</site>
+					<key>insight.endpoint.ctype.application/binary</key>
+					<description>Percentage of endpoints with content type application/binary</description>
+					<statistic>33</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://accounts.google.com</site>
+					<key>insight.endpoint.ctype.application/javascript</key>
+					<description>Percentage of endpoints with content type application/javascript</description>
+					<statistic>66</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://accounts.google.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://accounts.google.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>3</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://accounts.google.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>66</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://android.clients.google.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>33</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://android.clients.google.com</site>
+					<key>insight.code.3xx</key>
+					<description>Percentage of responses with status code 3xx</description>
+					<statistic>66</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://android.clients.google.com</site>
+					<key>insight.endpoint.ctype.application/x-protobuffer</key>
+					<description>Percentage of endpoints with content type application/x-protobuffer</description>
+					<statistic>33</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://android.clients.google.com</site>
+					<key>insight.endpoint.ctype.text/plain</key>
+					<description>Percentage of endpoints with content type text/plain</description>
+					<statistic>66</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://android.clients.google.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://android.clients.google.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>3</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://android.clients.google.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://beacons.gcp.gvt2.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://beacons.gcp.gvt2.com</site>
+					<key>insight.endpoint.ctype.application/javascript</key>
+					<description>Percentage of endpoints with content type application/javascript</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://beacons.gcp.gvt2.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://beacons.gcp.gvt2.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>5</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://beacons.gcp.gvt2.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>77</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://chromewebstore.googleapis.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://chromewebstore.googleapis.com</site>
+					<key>insight.endpoint.ctype.application/x-protobuf</key>
+					<description>Percentage of endpoints with content type application/x-protobuf</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://chromewebstore.googleapis.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://chromewebstore.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://chromewebstore.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://clientservices.googleapis.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://clientservices.googleapis.com</site>
+					<key>insight.endpoint.ctype.text/plain</key>
+					<description>Percentage of endpoints with content type text/plain</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://clientservices.googleapis.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://clientservices.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>3</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://clientservices.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://content-autofill.googleapis.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://content-autofill.googleapis.com</site>
+					<key>insight.endpoint.ctype.text/plain</key>
+					<description>Percentage of endpoints with content type text/plain</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://content-autofill.googleapis.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://content-autofill.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>5</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://content-autofill.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://fonts.googleapis.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://fonts.googleapis.com</site>
+					<key>insight.endpoint.ctype.text/css</key>
+					<description>Percentage of endpoints with content type text/css</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://fonts.googleapis.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://fonts.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>3</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://fonts.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://fonts.gstatic.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://fonts.gstatic.com</site>
+					<key>insight.endpoint.ctype.font/woff2</key>
+					<description>Percentage of endpoints with content type font/woff2</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://fonts.gstatic.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://fonts.gstatic.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>7</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://fonts.gstatic.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://i.ytimg.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://i.ytimg.com</site>
+					<key>insight.endpoint.ctype.image/jpeg</key>
+					<description>Percentage of endpoints with content type image/jpeg</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://i.ytimg.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://i.ytimg.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://i.ytimg.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://jnn-pa.googleapis.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://jnn-pa.googleapis.com</site>
+					<key>insight.endpoint.ctype.application/json+protobuf</key>
+					<description>Percentage of endpoints with content type application/json+protobuf</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://jnn-pa.googleapis.com</site>
+					<key>insight.endpoint.ctype.text/html</key>
+					<description>Percentage of endpoints with content type text/html</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://jnn-pa.googleapis.com</site>
+					<key>insight.endpoint.method.OPTIONS</key>
+					<description>Percentage of endpoints with method OPTIONS</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://jnn-pa.googleapis.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://jnn-pa.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>2</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://jnn-pa.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.endpoint.ctype.application/json</key>
+					<description>Percentage of endpoints with content type application/json</description>
+					<statistic>4</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.endpoint.ctype.application/json+protobuf</key>
+					<description>Percentage of endpoints with content type application/json+protobuf</description>
+					<statistic>14</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.endpoint.ctype.image/png</key>
+					<description>Percentage of endpoints with content type image/png</description>
+					<statistic>4</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.endpoint.ctype.text/html</key>
+					<description>Percentage of endpoints with content type text/html</description>
+					<statistic>14</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.endpoint.ctype.text/javascript</key>
+					<description>Percentage of endpoints with content type text/javascript</description>
+					<statistic>61</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>71</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.endpoint.method.OPTIONS</key>
+					<description>Percentage of endpoints with method OPTIONS</description>
+					<statistic>14</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>14</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>21</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>91</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.gstatic.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.gstatic.com</site>
+					<key>insight.endpoint.ctype.image/bmp</key>
+					<description>Percentage of endpoints with content type image/bmp</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.gstatic.com</site>
+					<key>insight.endpoint.ctype.text/javascript</key>
+					<description>Percentage of endpoints with content type text/javascript</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.gstatic.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.gstatic.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>2</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://maps.gstatic.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://optimizationguide-pa.googleapis.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://optimizationguide-pa.googleapis.com</site>
+					<key>insight.endpoint.ctype.application/x-protobuf</key>
+					<description>Percentage of endpoints with content type application/x-protobuf</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://optimizationguide-pa.googleapis.com</site>
+					<key>insight.endpoint.ctype.text/html</key>
+					<description>Percentage of endpoints with content type text/html</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://optimizationguide-pa.googleapis.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://optimizationguide-pa.googleapis.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://optimizationguide-pa.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>2</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://optimizationguide-pa.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>93</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://passwordsleakcheck-pa.googleapis.com</site>
+					<key>insight.code.4xx</key>
+					<description>Percentage of responses with status code 4xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://passwordsleakcheck-pa.googleapis.com</site>
+					<key>insight.endpoint.ctype.application/x-protobuf</key>
+					<description>Percentage of endpoints with content type application/x-protobuf</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://passwordsleakcheck-pa.googleapis.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://passwordsleakcheck-pa.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://passwordsleakcheck-pa.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://places.googleapis.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://places.googleapis.com</site>
+					<key>insight.endpoint.ctype.application/json+protobuf</key>
+					<description>Percentage of endpoints with content type application/json+protobuf</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://places.googleapis.com</site>
+					<key>insight.endpoint.ctype.text/html</key>
+					<description>Percentage of endpoints with content type text/html</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://places.googleapis.com</site>
+					<key>insight.endpoint.method.OPTIONS</key>
+					<description>Percentage of endpoints with method OPTIONS</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://places.googleapis.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://places.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>2</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://places.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://update.googleapis.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://update.googleapis.com</site>
+					<key>insight.endpoint.ctype.application/json</key>
+					<description>Percentage of endpoints with content type application/json</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://update.googleapis.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://update.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>2</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://update.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.google.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.google.com</site>
+					<key>insight.endpoint.ctype.application/x-protobuffer</key>
+					<description>Percentage of endpoints with content type application/x-protobuffer</description>
+					<statistic>25</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.google.com</site>
+					<key>insight.endpoint.ctype.image/webp</key>
+					<description>Percentage of endpoints with content type image/webp</description>
+					<statistic>25</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.google.com</site>
+					<key>insight.endpoint.ctype.text/html</key>
+					<description>Percentage of endpoints with content type text/html</description>
+					<statistic>25</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.google.com</site>
+					<key>insight.endpoint.ctype.text/javascript</key>
+					<description>Percentage of endpoints with content type text/javascript</description>
+					<statistic>25</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.google.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.google.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>4</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.google.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.googleapis.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.googleapis.com</site>
+					<key>insight.endpoint.ctype.application/json</key>
+					<description>Percentage of endpoints with content type application/json</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.googleapis.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.googleapis.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.googleapis.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.gstatic.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.gstatic.com</site>
+					<key>insight.endpoint.ctype.image/svg+xml</key>
+					<description>Percentage of endpoints with content type image/svg+xml</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.gstatic.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.gstatic.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.gstatic.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube-nocookie.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube-nocookie.com</site>
+					<key>insight.endpoint.ctype.application/json</key>
+					<description>Percentage of endpoints with content type application/json</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube-nocookie.com</site>
+					<key>insight.endpoint.ctype.text/css</key>
+					<description>Percentage of endpoints with content type text/css</description>
+					<statistic>12</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube-nocookie.com</site>
+					<key>insight.endpoint.ctype.text/html</key>
+					<description>Percentage of endpoints with content type text/html</description>
+					<statistic>12</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube-nocookie.com</site>
+					<key>insight.endpoint.ctype.text/javascript</key>
+					<description>Percentage of endpoints with content type text/javascript</description>
+					<statistic>12</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube-nocookie.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube-nocookie.com</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>50</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube-nocookie.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>8</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube-nocookie.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube.com</site>
+					<key>insight.endpoint.ctype.text/css</key>
+					<description>Percentage of endpoints with content type text/css</description>
+					<statistic>33</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube.com</site>
+					<key>insight.endpoint.ctype.text/javascript</key>
+					<description>Percentage of endpoints with content type text/javascript</description>
+					<statistic>66</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>3</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://www.youtube.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://yt3.ggpht.com</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://yt3.ggpht.com</site>
+					<key>insight.endpoint.ctype.image/jpeg</key>
+					<description>Percentage of endpoints with content type image/jpeg</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://yt3.ggpht.com</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>100</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://yt3.ggpht.com</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>https://yt3.ggpht.com</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>100</statistic>
+				</insight>
+			
+		</insights>
+	
+</OWASPZAPReport>
